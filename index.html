@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestedXP на русском — русификатор гайдов 1–60 для WoW Forever</title>
+<meta name="description" content="Бесплатный русский перевод гайдов RestedXP для WoW Forever: 349 гайдов прокачки 1–60 за Альянс и Орду. Как установить русификатор аддона RXPGuides.">
+<meta property="og:title" content="RestedXP на русском — гайды 1–60 для WoW Forever">
+<meta property="og:description" content="Бесплатный фанатский перевод: 349 гайдов за Альянс и Орду.">
+<link rel="canonical" href="https://rxpguides.ru/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxpguides.ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://rxpguides.ru/img/gates.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/gates.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b17;--panel:#111931;--gold:#e8b64c;--gold2:#fbe3a0;--blue:#63c8ff;--red:#e0604c;--text:#e6e9f4;--mute:#9aa3bd;--parch:#e9d9b0;--ink:#33250f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1}
+h2{font-size:clamp(32px,5vw,52px);color:var(--gold2);text-align:center;margin-bottom:12px;text-shadow:0 2px 24px #000}
+.sub{text-align:center;color:var(--mute);max-width:640px;margin:0 auto 40px}
+section{position:relative;padding:100px 16px;isolation:isolate}
+.wrap{max-width:1080px;margin:0 auto}
+.bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;z-index:-1}
+.btn{display:inline-block;padding:16px 34px;border-radius:6px;border:1px solid var(--gold2);background:linear-gradient(180deg,#f6cf6a,#b47d1f);color:#22170a;font-weight:600;text-decoration:none;box-shadow:0 0 0 3px #0008,0 0 28px #e8b64c66;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 3px #0008,0 0 44px #e8b64caa}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;transform:skewX(-20deg);background:#fff8;animation:shine 3.6s infinite}
+.btn.ghost{background:#0b1224cc;color:var(--gold2)}
+.btn.ghost::after{display:none}
+@keyframes shine{0%,60%{left:-60px}100%{left:120%}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:60px}
+.hero .bg{inset:-3%;background-image:url(img/gates.webp);animation:breathe 22s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.07)}}
+.hero .shade{background:radial-gradient(ellipse at 50% 45%,#070b1766,#070b1722 70%),linear-gradient(180deg,#070b1755,transparent 55%,var(--bg))}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.2s}
+.bgv.on{opacity:1}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero h1{font-size:clamp(40px,7vw,84px);color:#fff;text-shadow:0 0 40px #000,0 4px 0 #0006;max-width:960px;margin:0 auto 20px}
+.hero h1 span{background:linear-gradient(180deg,var(--gold2),#c98d25);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero p{font-size:19px;max-width:620px;margin:0 auto 32px;text-shadow:0 0 12px #000}
+.badge{display:inline-block;border:1px solid #63c8ff88;color:var(--blue);border-radius:99px;padding:5px 16px;font-size:13px;margin-bottom:22px;background:#07112acc}
+.actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.down{position:absolute;bottom:34px;left:50%;color:var(--gold);animation:bob 1.8s infinite;font-size:24px}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* before/after */
+.compare{position:relative;max-width:820px;margin:0 auto;border:2px solid var(--gold);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px #000a;--p:50%}
+.pane{padding:34px 30px 44px;min-height:330px}
+.pane.en{background:#0d1427}
+.pane.ru{position:absolute;inset:0;background:linear-gradient(135deg,#f1e3bd,#d9c08a);color:var(--ink);clip-path:inset(0 0 0 var(--p))}
+.pane li{list-style:none;padding:9px 0;border-bottom:1px solid #8884;max-width:100%}
+.pane b{display:block;font:700 22px "Cormorant Garamond",serif;margin-bottom:8px}
+.en b{color:var(--gold);text-align:left}.ru b{text-align:right}.ru li{text-align:right}
+.pane li{width:48%}.ru li,.ru b{margin-left:auto}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--gold2);box-shadow:0 0 18px var(--gold);pointer-events:none}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--gold);color:#22170a;display:grid;place-items:center}
+
+/* map */
+.toggle{display:flex;justify-content:center;gap:10px;margin-bottom:28px}
+.toggle button{font:600 15px Inter,sans-serif;padding:10px 26px;border-radius:99px;border:1px solid #fff3;background:#0b1224;color:var(--mute);cursor:pointer;transition:.25s}
+.toggle button[aria-pressed=true]{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 35%,#0b1224);box-shadow:0 0 22px var(--c)}
+.map{position:relative;border:2px solid #8a6a2c;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #000c}
+.map img,.map svg{display:block;width:100%}
+.map svg{position:absolute;inset:0;height:100%}
+.route{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c))}
+.node circle{fill:#14100a;stroke:var(--gold2);stroke-width:3}
+.node text{fill:var(--gold2);font:700 22px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.node{opacity:0;transition:opacity .4s}.node.on{opacity:1}
+
+/* stats */
+.stats .bg{background-image:url(img/alchemy.webp)}
+.stats .shade{background:linear-gradient(180deg,var(--bg),#070b1766 25%,#070b1799 75%,var(--bg))}
+.big{text-align:center;font:700 clamp(90px,16vw,170px)/1 "Cormorant Garamond",serif;color:var(--gold2);text-shadow:0 0 50px #e8b64c88}
+.flasks{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;margin:40px 0}
+.flask{width:150px;text-align:center}
+.glass{width:110px;height:130px;margin:0 auto 10px;border:2px solid #cfe3ff88;border-radius:30% 30% 48% 48%;position:relative;overflow:hidden;background:#0006;backdrop-filter:blur(4px)}
+.glass i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,var(--f),#0008);box-shadow:0 0 30px var(--f);transition:height 1.8s cubic-bezier(.2,.8,.2,1)}
+.glass i::before{content:"";position:absolute;left:-50%;top:-8px;width:200%;height:16px;border-radius:50%;background:var(--f);animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(18%) rotate(3deg)}}
+.glass strong{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;text-shadow:0 0 8px #000;z-index:1}
+.flask span{font-size:14px;display:block;line-height:1.35}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fact{background:#0b1224dd;border:1px solid #e8b64c55;border-radius:10px;padding:20px;text-align:center}
+.fact strong{display:block;font:700 40px "Cormorant Garamond",serif;color:var(--blue)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.scroll{background:linear-gradient(160deg,#f1e3bd,#cfb479);color:var(--ink);border-radius:8px;padding:30px 24px;box-shadow:inset 0 0 40px #8a6a2c88,0 16px 36px #0009}
+.scroll em{font:700 46px "Cormorant Garamond",serif;font-style:normal;color:#9a6a17}
+.scroll h3{font-size:26px;margin:6px 0 10px}
+code{background:#0002;padding:2px 6px;border-radius:4px;font-size:13px;word-break:break-all}
+
+/* faq */
+details{max-width:820px;margin:0 auto 12px;background:linear-gradient(180deg,#1a2340,#121a32);border:1px solid #ffffff1f;border-radius:8px}
+summary{cursor:pointer;padding:18px 22px;font:700 21px "Cormorant Garamond",serif;color:var(--gold2)}
+details p{padding:0 22px 20px;color:#c6cde0}
+
+/* final */
+.final{text-align:center;min-height:90svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.final .bg{background-image:url(img/levelup.webp)}
+.final .shade{background:radial-gradient(ellipse at 50% 60%,#070b1722,#070b17dd 80%),linear-gradient(180deg,var(--bg),transparent 30%)}
+.final h2{font-size:clamp(44px,8vw,96px)}
+.final .sub{color:#fff;font-size:19px;text-shadow:0 0 8px #000,0 0 18px #000}
+.burst{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid var(--gold2);opacity:0;pointer-events:none}
+.final.go .burst{animation:burst 1.8s ease-out}
+.final.go .burst:nth-child(2){animation-delay:.25s}
+@keyframes burst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(38)}}
+.tip{display:flex;align-items:center;gap:28px;max-width:760px;margin:56px auto 0;padding:26px 30px;border:1px solid #e8b64c88;border-radius:14px;background:linear-gradient(135deg,#1a2347ee,#111931ee);box-shadow:0 0 0 1px #0008,0 0 44px #e8b64c33;position:relative;overflow:hidden}
+.tip::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,#e8b64c2e,transparent 55%);pointer-events:none}
+.tip>*{position:relative}
+.tip .qr{flex:none;width:132px;height:132px;border-radius:10px;background:#fff;padding:6px;box-shadow:0 0 24px #e8b64c55;transition:transform .25s}
+.tip .qr:hover{transform:scale(1.06) rotate(-1.5deg)}
+.tip h3{font-size:24px;color:var(--gold2);margin-bottom:6px}
+.tip p{color:var(--mute);font-size:15px;margin-bottom:16px}
+.tip .btn{padding:12px 26px;font-size:15px}
+.tip small{display:block;margin-top:12px;color:var(--mute);font-size:12px}
+.tiplink{margin-top:18px;font-size:14px;color:var(--mute)}.tiplink a{color:var(--gold2)}
+@media(max-width:640px){.tip{flex-direction:column;text-align:center;padding:24px 18px}.tip .qr{display:none}}
+footer{padding:40px 16px 90px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid #fff1}
+footer a{color:var(--blue)}
+
+/* xp bar */
+.xp{position:fixed;left:0;right:0;bottom:0;height:26px;background:#05070fee;border-top:2px solid #8a6a2c;z-index:9}
+.xp i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(180deg,#b56cff,#6a22b8)}
+.xp span{position:absolute;inset:0;display:grid;place-items:center;font:600 12px Inter,sans-serif;text-shadow:0 0 4px #000}
+
+.rv{opacity:0;transform:translateY(34px);transition:.8s ease}.rv.in{opacity:1;transform:none}
+@media (max-width:640px){
+ section{padding:70px 16px}
+ .pane{padding:24px 14px;min-height:520px;font-size:14px}
+ .node circle{r:34}.node text{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Есть ли RestedXP на русском языке?","acceptedAnswer":{"@type":"Answer","text":"Да. Это фанатский перевод гайдов RestedXP для WoW Forever: 349 гайдов 1–60 за Альянс и Орду."}},
+{"@type":"Question","name":"Как установить русификатор RestedXP?","acceptedAnswer":{"@type":"Answer","text":"Скачайте архив и положите папку RXPGuides_ruRU в Interface\\AddOns рядом с папкой RXPGuides. Ничего редактировать не нужно: перевод ставится как отдельный аддон."}}
+]}
+</script>
+</head>
+<body>
+<main>
+
+<section class="hero">
+ <div class="bg" aria-hidden="true"></div>
+ <video class="bgv" data-src="video/gates.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+ <div class="shade"></div>
+ <canvas id="embers" aria-hidden="true"></canvas>
+ <div>
+  <span class="badge">Бесплатный фанатский перевод</span>
+  <h1><span>RestedXP на русском:</span><br>гайды 1–60 для WoW Forever</h1>
+  <p>Русификатор маршрутов прокачки за Альянс и Орду: задания, подсказки и названия по-русски прямо в окне аддона.</p>
+  <div class="actions"><a class="btn" href="RXPGuides-ruRU.zip" download>Скачать бесплатно</a><a class="btn ghost" href="#install">Как установить</a></div>
+ </div>
+ <a class="down" href="#compare" aria-label="Дальше">⌄</a>
+</section>
+
+<section id="compare"><div class="wrap rv">
+ <h2>Было и стало</h2>
+ <p class="sub">Потяните за ползунок. Это настоящие строки из гайдов, а не рекламный макет.</p>
+ <div class="compare" id="cmp">
+  <ul class="pane en"><b>English</b>
+   <li>Travel to the Crossroads</li><li>Set your Hearth to Tarren Mill</li><li>Follow the road north across the Thandol Span</li><li>The Wrath of Rath'mael</li></ul>
+  <ul class="pane ru"><b>По-русски</b>
+   <li>Отправляйтесь в Перекресток</li><li>Привяжите камень возвращения в Мельнице Таррен</li><li>Идите по дороге на север через мост Тандола</li><li>Гнев Рат'маэля</li></ul>
+  <div class="handle"></div>
+  <input type="range" min="2" max="98" value="50" aria-label="Сравнить английский и русский текст">
+ </div>
+</div></section>
+
+<section id="map"><div class="wrap rv">
+ <h2>Путь с 1 по 60 уровень</h2>
+ <p class="sub">Выберите фракцию: маршрут прорисуется по мере прокрутки. Карта условная, это не карта игры.</p>
+ <div class="toggle">
+  <button data-f="a" aria-pressed="true" style="--c:#3f9bff">Альянс · 189 + 18 общих</button>
+  <button data-f="h" aria-pressed="false" style="--c:#e0503c">Орда · 142 + 18 общих</button>
+ </div>
+ <div class="map" id="mapbox" style="--c:#3f9bff">
+  <img src="img/map.webp" width="1344" height="756" loading="lazy" alt="Пергаментная карта пути прокачки">
+  <svg viewBox="0 0 1344 756" aria-hidden="true"><path class="route" id="route"/><g id="nodes"></g></svg>
+ </div>
+</div></section>
+
+<section class="stats" id="stats">
+ <div class="bg" aria-hidden="true"></div><div class="shade"></div>
+ <div class="wrap rv">
+  <h2>Что переведено</h2>
+  <div class="big" data-n="349">0</div>
+  <p class="sub">гайдов: все, что загружает клиент WoW Forever</p>
+  <div class="flasks">
+   <div class="flask"><div class="glass" style="--f:#3f9bff"><strong>121</strong><i data-h="92"></i></div><span>Основной маршрут</span></div>
+   <div class="flask"><div class="glass" style="--f:#8a5cff"><strong>112</strong><i data-h="86"></i></div><span>Маршруты с подземельями</span></div>
+   <div class="flask"><div class="glass" style="--f:#e8a22c"><strong>55</strong><i data-h="52"></i></div><span>Задания подземелий</span></div>
+   <div class="flask"><div class="glass" style="--f:#33c7a4"><strong>25</strong><i data-h="32"></i></div><span>Маг</span></div>
+   <div class="flask"><div class="glass" style="--f:#e0503c"><strong>25</strong><i data-h="32"></i></div><span>Выживание</span></div>
+   <div class="flask"><div class="glass" style="--f:#d9d2c0"><strong>11</strong><i data-h="20"></i></div><span>Ключи и допуски в рейды</span></div>
+  </div>
+  <div class="facts">
+   <div class="fact"><strong data-n="34240">0</strong>шагов в гайдах</div>
+   <div class="fact"><strong>1–60</strong>все уровни</div>
+   <div class="fact"><strong>0 ₽</strong>и без регистрации</div>
+  </div>
+ </div>
+</section>
+
+<section id="install"><div class="wrap rv">
+ <h2>Как установить русификатор</h2>
+ <p class="sub">Нужен установленный аддон RestedXP (RXPGuides) и русский клиент игры.</p>
+ <div class="steps">
+  <div class="scroll"><em>I</em><h3>Скачайте архив</h3><p>Закройте игру, скачайте архив и распакуйте его в любую папку.</p></div>
+  <div class="scroll"><em>II</em><h3>Положите папку в AddOns</h3><p>Папку <code>RXPGuides_ruRU</code> из архива переместите в <code>Interface\AddOns</code> рядом с папкой <code>RXPGuides</code>, не внутрь неё.</p></div>
+  <div class="scroll"><em>III</em><h3>Запустите игру</h3><p>Убедитесь, что аддон <code>RXPGuides_ruRU</code> включён. Гайды в RestedXP станут русскими. Файлы править не нужно.</p></div>
+ </div>
+ <aside class="tip" id="thanks">
+  <a href="https://pay.cloudtips.ru/p/b2d82ecc" target="_blank" rel="noopener nofollow" aria-label="Открыть страницу благодарности"><img class="qr" src="img/qr.png" width="132" height="132" alt="QR-код для благодарности автору перевода" loading="lazy"></a>
+  <div>
+   <h3>Перевод пригодился?</h3>
+   <p>Я перевёл все 349 гайдов в свободное время и раздаю бесплатно. Если хочется сказать спасибо, можно отправить любую сумму. Это добровольно и ни на что не влияет: перевод остаётся открытым для всех.</p>
+   <a class="btn" href="https://pay.cloudtips.ru/p/b2d82ecc" target="_blank" rel="noopener nofollow">Поблагодарить автора</a>
+   <small>Наведите камеру на QR-код или нажмите кнопку. Оплата через CloudTips.</small>
+  </div>
+ </aside>
+</div></section>
+
+<section id="faq"><div class="wrap rv">
+ <h2>Частые вопросы</h2><p class="sub"></p>
+ <details><summary>Есть ли RestedXP на русском языке?</summary><p>Да. Здесь переведены сами маршруты прокачки для WoW Forever, а не только настройки аддона.</p></details>
+ <details><summary>Всё переведено без английских слов?</summary><p>Почти. Кое-где остаются реплики NPC, которые нужно выбрать в диалоге, и названия, для которых нет русского варианта в базе.</p></details>
+ <details><summary>Перевод проверен в игре?</summary><p>Пока только часть гайдов. Остальные проверены по структуре. Если нашли ошибку, сообщите название гайда и строку.</p></details>
+ <details><summary>Что делать после обновления RestedXP?</summary><p>Ничего: перевод лежит в отдельной папке и обновлением не затрагивается. Когда выйдет новая версия перевода, просто замените папку <code>RXPGuides_ruRU</code>.</p></details>
+ <details><summary>Я ставил перевод старым способом, что делать?</summary><p>Удалите папку <code>RXPGuides\lang\Guides-ruRU</code> и строку <code>lang/Guides-ruRU/GuideList-forever.xml</code> из <code>RXPGuides.toc</code>, затем поставьте новую версию. Иначе гайды задвоятся.</p></details>
+ <details><summary>Работает с обычным WoW или Classic Era?</summary><p>Нет, перевод сделан и рассчитан на клиент WoW Forever.</p></details>
+</div></section>
+
+<section class="final" id="final">
+ <div class="bg" aria-hidden="true"></div>
+ <video class="bgv" data-src="video/levelup.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+ <div class="shade"></div>
+ <div class="burst"></div><div class="burst"></div>
+ <div class="rv">
+  <h2>Новый уровень!</h2>
+  <p class="sub">Прокачивайтесь, не отвлекаясь на перевод.</p>
+  <a class="btn" href="RXPGuides-ruRU.zip" download>Скачать перевод бесплатно</a>
+  <p class="tiplink">Перевод пригодился? <a href="#thanks">Поблагодарить автора</a></p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p>Неофициальный фанатский перевод. Не связан с RestedXP и Blizzard Entertainment. World of Warcraft — товарный знак Blizzard Entertainment.</p>
+ <p>Оригинальные гайды: <a href="https://github.com/RestedXP/RXPGuides" rel="noopener">RestedXP / RXPGuides</a>. Лицензия перевода: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+</footer>
+
+<div class="xp" aria-hidden="true"><i id="xpf"></i><span id="xpt">Уровень 1</span></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// background videos: wide screens only, loaded when the section comes into view and
+// paused outside it; the picture underneath stays as fallback
+addEventListener('load',()=>{
+ if(calm||innerWidth<=640||navigator.connection?.saveData)return;
+ const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting})=>{
+  if(!isIntersecting){v.pause();return}
+  if(!v.src){v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src=v.dataset.src}
+  v.play().catch(()=>{});
+ }),{rootMargin:'200px'});
+ $$('.bgv').forEach(v=>vo.observe(v));
+});
+
+// before/after
+$('#cmp input').addEventListener('input',e=>$('#cmp').style.setProperty('--p',e.target.value+'%'));
+
+// map route
+const routes={
+ a:[[345,500],[430,430],[395,330],[520,265],[640,330],[760,420],[905,330]],
+ h:[[900,470],[780,500],[690,410],[760,300],[640,230],[500,280],[390,210]]};
+const path=$('#route'), nodes=$('#nodes'), levels=[1,10,20,30,40,50,60];
+let len=0;
+function smooth(p){let d='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+ d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c}`}return d}
+function draw(f){
+ path.setAttribute('d',smooth(routes[f]));len=path.getTotalLength();path.style.strokeDasharray=len;
+ nodes.innerHTML=routes[f].map((p,i)=>`<g class="node" transform="translate(${p})"><circle r="24"/><text>${levels[i]}</text></g>`).join('');
+ onScroll();
+}
+$$('.toggle button').forEach(b=>b.onclick=()=>{
+ $$('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#mapbox').style.setProperty('--c',b.style.getPropertyValue('--c'));draw(b.dataset.f)});
+
+function onScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):0;
+ $('#xpf').style.transform=`scaleX(${p})`;
+ const lvl=1+Math.round(p*59);$('#xpt').textContent=lvl>=60?'Уровень 60 — путь пройден':'Уровень '+lvl;
+ const r=$('#mapbox').getBoundingClientRect();
+ const k=calm?1:Math.max(0,Math.min(1,(innerHeight*.9-r.top)/(r.height*.9)));
+ path.style.strokeDashoffset=len*(1-k);
+ $$('.node').forEach((n,i)=>n.classList.toggle('on',k>=i/6.2));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+draw('a');
+
+// reveal, counters, flasks, level-up
+function count(el){const to=+el.dataset.n,t0=performance.now();(function f(t){const k=calm?1:Math.min(1,(t-t0)/1600);
+ el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU');if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ e.target.classList.add('in');
+ e.target.querySelectorAll('[data-n]').forEach(count);
+ e.target.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');
+ if(e.target.closest('.final'))$('#final').classList.add('go')}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+// embers
+(function(){
+ const c=$('#embers'),x=c.getContext('2d');if(calm)return;
+ let w,h,visible=true,mx=-999,my=-999;
+ const size=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};size();addEventListener('resize',size);
+ const P=Array.from({length:innerWidth<640?35:90},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,v:Math.random()*.6+.2,s:Math.random()*6}));
+ c.parentNode.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;
+  if(P.length<160)P.push({x:mx,y:my,r:Math.random()*1.8+.5,v:Math.random()+.4,s:Math.random()*6,tmp:1})});
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(c);
+ (function tick(t){requestAnimationFrame(tick);if(!visible)return;x.clearRect(0,0,w,h);
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.y-=p.v;p.x+=Math.sin(t/900+p.s)*.35;
+   if(p.y<-5){if(p.tmp){P.splice(i,1);continue}p.y=h+5;p.x=Math.random()*w}
+   x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(255,${170+p.s*10|0},80,${.35+.5*Math.abs(Math.sin(t/500+p.s))})`;x.shadowBlur=10;x.shadowColor='#ffa030';x.fill()}
+ })(0)
+})();
+</script>
+</body>
+</html>
