@@ -148,6 +148,15 @@ footer a{color:var(--blue)}
 {"@type":"Question","name":"Как установить русификатор RestedXP?","acceptedAnswer":{"@type":"Answer","text":"Скачайте архив и положите папку RXPGuides_ruRU в Interface\\AddOns рядом с папкой RXPGuides. Ничего редактировать не нужно: перевод ставится как отдельный аддон."}}
 ]}
 </script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(115110825,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115110825" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
 <body>
 <main>
@@ -266,6 +275,7 @@ footer a{color:var(--blue)}
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||typeof ym!=='function')return;if(a.hasAttribute('download'))ym(115110825,'reachGoal','download');else if(a.href.includes('cloudtips'))ym(115110825,'reachGoal','thanks')});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // background videos: wide screens only, loaded when the section comes into view and
